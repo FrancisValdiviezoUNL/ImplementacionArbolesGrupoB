@@ -18,41 +18,39 @@ public class Main {
 
         do {
             limpiarConsolaSimulado();
-            System.out.println("   VISUALIZADOR DE ÁRBOLES BINARIOS ");
-            System.out.println("1. Cargar archivo preestablecido   ");
-            System.out.println("   (" + archivoPorDefecto + ")      ");
-            System.out.println("2. Cargar otro archivo (escribir nombre)");
-            System.out.println("3. Salir                             ");
+            System.out.println("\033[0;1m=========== ÁRBOLES BINARIOS ===========\033[0m");
+            System.out.println("\t1. Arbol de 10 nodos   ");
+            System.out.println("\t2. Cargar otro nodo");
+            System.out.println("\t3. Salir                             ");
+            System.out.println("========================================");
             System.out.print("Ingrese una opción: ");
+
+
 
             try {
                 String input = sc.nextLine();
-                // Evitar error si el usuario da Enter vacío
                 if(input.isEmpty()) continue;
                 opcion = Integer.parseInt(input);
             } catch (NumberFormatException e) {
                 System.out.println("Error: Por favor ingrese un número válido.");
-                esperarEnter(sc);
                 continue;
             }
+            System.out.println("=======================================");
 
             switch (opcion) {
                 case 1:
                     procesarArbol(Path.of(archivoPorDefecto));
-                    esperarEnter(sc);
                     break;
                 case 2:
-                    System.out.print("Ingrese la ruta o nombre del archivo (ej. mios/arbol.txt): ");
+                    System.out.print("Ingrese la ruta o nombre del archivo: ");
                     String rutaManual = sc.nextLine();
                     procesarArbol(Path.of(rutaManual));
-                    esperarEnter(sc);
                     break;
                 case 10:
                     System.out.println("Saliendo del sistema...");
                     break;
                 default:
                     System.out.println("Opción no reconocida.");
-                    esperarEnter(sc);
             }
 
         } while (opcion != 10);
@@ -75,13 +73,14 @@ public class Main {
             // 3. Imprimir Recorridos
             TreeTranversals t = new TreeTranversals();
 
-            System.out.println("---BIEVENIDO---");
-            System.out.println("    RECORRIDOS    ");
+            System.out.println("=================================================");
+            System.out.println("\033[0;1m    RECORRIDOS DE ARBOLES   \033[0m");
+            System.out.println("=================================================");
             printList("Preorden", t.preOrder(root));
             printList("Inorden", t.inOrder(root));
             printList("Postorden", t.postOrder(root));
             printList("Por niveles", t.levelOrder(root));
-            System.out.println("-----------------------------------------------------------------------------------");
+            System.out.println("=================================================");
 
         } catch (Exception e) {
             System.err.println("Error al procesar el arbol:");
@@ -99,10 +98,7 @@ public class Main {
         System.out.println();
     }
 
-    private static void esperarEnter(Scanner sc) {
-        System.out.println("\nPresione [ENTER] para continuar...");
-        sc.nextLine();
-    }
+
 
     private static void limpiarConsolaSimulado() {
         // Simula limpieza imprimiendo líneas vacías

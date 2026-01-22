@@ -9,8 +9,7 @@ public class TreePrinter {
             System.out.println("(Árbol vacío)");
             return;
         }
-        System.out.println("\n    VISTA HORIZONTAL CONECTADA    ");
-        // false indica que la raíz no tiene conector inicial, o lo tratamos neutro
+        System.out.println("\n    VISTA GRAFICA DE ARBOL    ");
         printRecursive(root, "", true);
         System.out.println("-----------------------------------\n");
     }
@@ -23,25 +22,14 @@ public class TreePrinter {
     private void printRecursive(TreeNode node, String prefix, boolean isRight) {
         if (node == null) return;
 
-        // 1. Imprimir subárbol DERECHO (Arriba)
-        // Si venimos de un hijo DERECHO (isRight=true), el prefijo para nuestros hijos
-        // debe tener espacios "    ". Si venimos de un hijo IZQUIERDO, necesitamos la barra "│   "
-        // para conectar con el nodo de abajo.
         printRecursive(node.getRight(), prefix + (isRight ? "    " : "│   "), true);
 
-        // 2. Imprimir el nodo actual
-        // Si es derecho usa "┌──", si es izquierdo usa "└──"
-        // Nota: La raíz es un caso especial, pero aquí la trataremos como "└──" visualmente o neutro.
-        // Para que la raíz se vea distinta, podemos chequear el prefijo, pero este ternario funciona bien.
         String connector = isRight ? "┌── " : "└── ";
 
-        // Corrección visual para la raíz (si prefijo está vacío, no imprimimos conector curvo)
         if (prefix.isEmpty()) connector = "--> ";
 
         System.out.println(prefix + connector + node.getValue());
 
-        // 3. Imprimir subárbol IZQUIERDO (Abajo)
-        // La lógica del prefijo es inversa a la del hijo derecho.
         printRecursive(node.getLeft(), prefix + (isRight ? "│   " : "    "), false);
     }
 }
